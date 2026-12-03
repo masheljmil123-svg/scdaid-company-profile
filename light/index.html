@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>SCDAid — Company Profile 2026 (Light)</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ---------- P1 COVER ---------- */
+.p1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,4,6,.82) 0%,rgba(10,4,6,.35) 38%,rgba(10,4,6,0) 55%,rgba(10,4,6,.0) 80%,rgba(10,4,6,.7) 100%)}
+.p1 .logo{position:absolute;left:16mm;top:16mm;width:44mm}
+.p1 .top-r{position:absolute;right:16mm;top:19.5mm;text-align:right;font:500 7.17pt/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(250,242,243,.7)}
+.p1 .title{position:absolute;left:16mm;top:58mm;width:150mm}
+.p1 .title .label{margin-bottom:7mm}
+.p1 .title h1{font-size:58pt;line-height:.93;color:var(--ivory)}
+.p1 .title h1 .it{color:#f0566b}
+.p1 .title p{margin-top:8mm;width:108mm;font:400 12.32pt/1.5 var(--sans);color:rgba(250,242,243,.82)}
+.p1 .bottom{position:absolute;left:16mm;right:16mm;bottom:14mm;display:flex;justify-content:space-between;align-items:flex-end;color:rgba(250,242,243,.78);font:500 7.17pt/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.p1 .bottom .doc{font-family:var(--serif);text-transform:none;letter-spacing:-.01em;font-size:16pt;font-weight:330;color:var(--ivory);line-height:1.1}
+.p1 .bottom .doc span{display:block;font:500 7.17pt/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(250,242,243,.6);margin-top:2mm}
+
+/* ---------- P2 ABOUT ---------- */
+.p2 .art{position:absolute;left:0;right:0;top:0;height:108mm;overflow:hidden}
+.p2 .art img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.p2 .art .cap{position:absolute;left:16mm;bottom:7mm;font:500 6.72pt/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.p2 .art .cap2{left:auto;right:16mm}
+.p2 .intro{position:absolute;left:16mm;top:114mm;width:178mm;display:grid;grid-template-columns:76mm 1fr;column-gap:12mm}
+.p2 .intro h2{margin-top:5mm}
+.p2 .intro .body p+p{margin-top:3mm}
+.p2 .intro .lead{margin-top:10mm}
+.p2 .vm{position:absolute;left:16mm;right:16mm;top:204mm;display:grid;grid-template-columns:1fr 1fr;border-top:.25mm solid var(--ink)}
+.p2 .vm>div{padding:6mm 8mm 0 0}
+.p2 .vm>div+div{padding-left:8mm;border-left:.25mm solid var(--line)}
+.p2 .vm .k{font:600 7.39pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--crimson);margin-bottom:4.5mm}
+.p2 .vm .v{font-family:var(--serif);font-weight:340;font-size:14pt;line-height:1.22;letter-spacing:-.012em;font-variation-settings:"opsz" 48}
+.p2 .snap{position:absolute;left:16mm;right:16mm;top:256mm;display:grid;grid-template-columns:repeat(4,1fr);border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line)}
+.p2 .snap>div{padding:4mm 3mm 4mm 0}
+.p2 .snap>div+div{padding-left:4mm;border-left:.25mm solid var(--line)}
+.p2 .snap .k{font:600 6.5pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.p2 .snap .v{font:500 9.63pt/1.3 var(--sans);color:var(--ink);margin-top:2mm}
+
+/* ---------- P3 PROBLEM ---------- */
+.p3 .art{position:absolute;left:0;right:0;top:0;height:118mm}
+.p3 .art img{width:100%;height:100%;object-fit:cover}
+.p3 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,6,9,.15) 0%,rgba(14,6,9,0) 50%,rgba(14,6,9,.0) 75%,#0e0609 100%),linear-gradient(100deg,rgba(14,6,9,.72) 0%,rgba(14,6,9,.35) 38%,rgba(14,6,9,0) 60%)}
+.p3 .head{z-index:2}
+.p3 .head{position:absolute;left:16mm;top:20mm;width:120mm}
+.p3 .head h2{font-size:36pt;margin-top:6mm}
+.p3 .grid{position:absolute;left:16mm;right:16mm;top:128mm;display:grid;grid-template-columns:1fr 1fr 1fr;row-gap:0}
+.p3 .stat{padding:6mm 5mm 7mm 0;border-top:.25mm solid var(--line-d)}
+.p3 .stat:not(:nth-child(3n+1)){padding-left:5mm;border-left:.25mm solid var(--line-d)}
+.p3 .num{font-family:var(--serif);font-weight:300;font-size:33pt;line-height:1;letter-spacing:-.03em;color:var(--ivory);font-variation-settings:"opsz" 144}
+.p3 .num small{font-size:.5em;letter-spacing:0;margin-left:.6mm;color:#ef5d70}
+.p3 .num.red{color:#f0566b}
+.p3 .stat p{margin-top:3.5mm;font:400 8.74pt/1.48 var(--sans);color:#c9bcc0}
+.p3 .stat p b{color:var(--ivory);font-weight:600}
+.p3 .closing{position:absolute;left:16mm;right:16mm;top:236mm;display:flex;gap:10mm;align-items:flex-start}
+.p3 .closing .q{font-family:var(--serif);font-style:italic;font-weight:300;font-size:16pt;line-height:1.25;color:var(--ivory);width:118mm}
+.p3 .closing .note{font:400 7.84pt/1.5 var(--sans);color:rgba(250,242,243,.55);width:52mm;padding-top:1.5mm}
+
+/* ---------- P4 UNMET NEED ---------- */
+.p4 .head{position:absolute;left:16mm;top:20mm;width:178mm}
+.p4 .head h2{margin-top:6mm;width:178mm;font-size:25pt}
+.p4 .lead{position:absolute;left:16mm;top:66mm;width:86mm}
+.p4 .side{position:absolute;left:112mm;top:66mm;width:82mm}
+.p4 .side .big{font-family:var(--serif);font-weight:300;font-size:60pt;line-height:.9;letter-spacing:-.04em;color:var(--crimson);font-variation-settings:"opsz" 144}
+.p4 .side .big small{font-size:.42em;letter-spacing:0}
+.p4 .side p{margin-top:3mm}
+.p4 .constellation{position:absolute;left:0;right:0;top:112mm;height:130mm}
+.p4 .constellation svg{width:100%;height:100%}
+.p4 .quote{position:absolute;left:16mm;right:16mm;top:246mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:.25mm solid var(--ink);padding-top:5mm}
+.p4 .quote .q{font-family:var(--serif);font-weight:330;font-size:17pt;line-height:1.18;letter-spacing:-.015em;width:140mm}
+.p4 .quote .q .it{color:var(--crimson)}
+
+/* ---------- P5 SOLUTION ---------- */
+.p5 .art{position:absolute;left:0;right:0;top:0;height:160mm}
+.p5 .art img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.p5 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,6,9,.55) 0%,rgba(14,6,9,0) 30%,rgba(14,6,9,0) 70%,var(--night) 100%)}
+.p5 .head{position:absolute;left:16mm;top:20mm;width:120mm;z-index:2}
+.p5 .head h2{margin-top:6mm;font-size:31pt}
+.p5 .pillars{position:absolute;left:16mm;right:16mm;top:168mm;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:8mm}
+.p5 .pillar .rn{font-family:var(--serif);font-style:italic;font-weight:300;font-size:30pt;line-height:1;color:#f0566b}
+.p5 .pillar .t{font-family:var(--serif);font-weight:400;font-size:14pt;margin-top:4mm;letter-spacing:-.01em;color:var(--ivory);font-variation-settings:"opsz" 36}
+.p5 .pillar .rule{margin:4mm 0}
+.p5 .pillar p{font:400 9.18pt/1.55 var(--sans);color:#c9bcc0}
+.p5 .tri{position:absolute;left:16mm;right:16mm;top:238mm;display:flex;align-items:center;gap:6mm;padding:6mm 0;border-top:.25mm solid var(--line-d);border-bottom:.25mm solid var(--line-d)}
+.p5 .tri .stmt{font-family:var(--serif);font-weight:330;font-size:17pt;line-height:1.15;color:var(--ivory);letter-spacing:-.012em;flex:1}
+.p5 .tri .chips{display:flex;gap:2mm}
+.chip{font:600 6.94pt/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:2mm 3mm;border-radius:10mm}
+.chip.g{background:rgba(23,148,92,.16);color:#6fd6a3}
+.chip.a{background:rgba(217,119,6,.18);color:#f0b45c}
+.chip.r{background:rgba(226,57,79,.2);color:#ff8091}
+.page:not(.dark) .chip.g{background:#e8f6ee;color:#17945c}
+.page:not(.dark) .chip.a{background:#fff3e0;color:#b45f06}
+.page:not(.dark) .chip.r{background:#fdecee;color:#b31832}
+
+/* ---------- P6 PRODUCT ---------- */
+.p6{background:linear-gradient(180deg,#f7f4f2 0%,#efe8e5 100%)}
+.p6 .head{position:absolute;left:16mm;top:20mm;width:178mm}
+.p6 .head h2{margin-top:6mm;width:140mm}
+.p6 .head .lead{margin-top:5mm;width:120mm}
+.laptop{position:absolute;left:10mm;top:86mm;width:150mm}
+.laptop .lid{position:relative;background:#141012;border-radius:5mm 5mm 1.2mm 1.2mm;padding:3.4mm 3.4mm 4.6mm;box-shadow:0 0 0 .35mm #2a2326 inset,0 22mm 30mm -12mm rgba(40,10,18,.45)}
+.laptop .lid:before{content:"";position:absolute;top:1.4mm;left:50%;width:1.2mm;height:1.2mm;border-radius:50%;background:#2e2a2c;transform:translateX(-50%)}
+.laptop .screen{aspect-ratio:3/2;overflow:hidden;border-radius:.8mm;background:#fff}
+.laptop .screen img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block}
+.laptop .base{height:4.6mm;margin:0 -9mm;background:linear-gradient(180deg,#d9d4d6 0%,#b9b2b5 45%,#8e878a 100%);border-radius:0 0 7mm 7mm/0 0 4mm 4mm;position:relative}
+.laptop .base:before{content:"";position:absolute;left:50%;top:0;width:26mm;height:1.6mm;transform:translateX(-50%);background:linear-gradient(180deg,#a9a2a5,#c9c3c5);border-radius:0 0 2mm 2mm}
+.laptop .shadow{height:6mm;margin:0 -4mm;background:radial-gradient(50% 60% at 50% 0,rgba(30,8,14,.35),transparent 70%)}
+.panel{position:absolute;right:12mm;top:72mm;width:62mm;border-radius:3mm;overflow:hidden;background:#fff;box-shadow:0 1mm 2mm rgba(0,0,0,.06),0 18mm 30mm -8mm rgba(58,16,24,.42);border:.25mm solid rgba(28,18,22,.08)}
+.panel img{width:100%;display:block}
+.callouts{position:absolute;left:16mm;right:16mm;top:211mm;display:grid;grid-template-columns:repeat(4,1fr);column-gap:5mm;row-gap:5mm}
+.callouts>div{border-top:.25mm solid var(--ink);padding-top:2.6mm}
+.callouts .n{font-family:var(--serif);font-style:italic;font-weight:300;font-size:13pt;color:var(--crimson);line-height:1}
+.callouts .t{font:600 8.51pt/1.3 var(--sans);margin-top:1.6mm}
+.callouts .d{font:400 7.73pt/1.45 var(--sans);color:#5d5256;margin-top:1mm}
+.p6 .pinlabel{position:absolute;font:700 7.17pt/1 var(--sans);width:4.6mm;height:4.6mm;border-radius:50%;background:var(--crimson);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .8mm rgba(200,30,58,.18)}
+.p6 .cap{position:absolute;left:16mm;top:200mm;font:500 6.72pt/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- P7 HOW IT WORKS ---------- */
+.p7 .head{position:absolute;left:16mm;top:20mm;width:178mm}
+.p7 .head h2{margin-top:6mm;width:160mm}
+.p7 .flow{position:absolute;left:0;right:0;top:62mm;height:150mm}
+.p7 .flow svg{position:absolute;inset:0;width:100%;height:100%}
+.p7 .step{position:absolute;width:58mm}
+.p7 .step .no{font-family:var(--serif);font-weight:300;font-size:40pt;line-height:.9;color:var(--crimson);letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+.p7 .step .t{font-family:var(--serif);font-weight:420;font-size:15pt;margin-top:2mm;letter-spacing:-.01em}
+.p7 .step p{font:400 8.96pt/1.5 var(--sans);color:#4a3f43;margin-top:2mm}
+.p7 .paths{position:absolute;left:16mm;right:16mm;top:222mm;display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
+.p7 .path{background:#fff;border-radius:3mm;padding:5mm 6mm;border:.25mm solid rgba(28,18,22,.07)}
+.p7 .path.iv{background:var(--ink);color:var(--ivory)}
+.p7 .path .k{font:600 6.72pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--crimson)}
+.p7 .path.iv .k{color:#ef5d70}
+.p7 .path .t{font-family:var(--serif);font-size:14pt;font-weight:380;margin-top:2.6mm;letter-spacing:-.01em}
+.p7 .path .drugs{margin-top:3mm;font:500 8.51pt/1.6 var(--sans);opacity:.85}
+.p7 .tag{position:absolute;left:16mm;right:16mm;top:259mm;text-align:center;font:500 7.17pt/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- P8 STAGE ---------- */
+.p8{background:radial-gradient(120% 70% at 85% 10%,#3a1018 0%,#1a0a0f 45%,#0e0609 100%)}
+.p8 .head{position:absolute;left:16mm;top:20mm;width:110mm}
+.p8 .head h2{margin-top:6mm;font-size:30pt}
+.browser{position:absolute;right:-26mm;top:20mm;width:120mm;border-radius:2.4mm;overflow:hidden;box-shadow:0 30mm 40mm -16mm rgba(0,0,0,.7),0 0 0 .3mm rgba(255,255,255,.08);transform:perspective(600mm) rotateY(-14deg) rotateX(3deg);transform-origin:0 50%}
+.browser .bar{height:5mm;background:#1d1317;display:flex;align-items:center;gap:1.2mm;padding:0 2.6mm}
+.browser .bar i{width:1.6mm;height:1.6mm;border-radius:50%;background:#4a3a40;display:block}
+.browser .bar span{margin-left:3mm;flex:1;height:2.6mm;border-radius:2mm;background:#2b2025}
+.browser img{width:100%;display:block}
+.p8 .cols{position:absolute;left:16mm;right:16mm;top:104mm;display:grid;grid-template-columns:1.25fr 1fr;column-gap:10mm}
+.p8 .colh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.25mm solid var(--line-d);padding-bottom:3mm;margin-bottom:1mm}
+.p8 .colh .t{font-family:var(--serif);font-size:16pt;font-weight:360}
+.p8 .colh .s{font:600 6.72pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6fd6a3}
+.p8 .colh .s.next{color:#f0b45c}
+.p8 ul{list-style:none}
+.p8 li{display:flex;gap:3.2mm;align-items:flex-start;padding:2.55mm 0;border-bottom:.25mm solid rgba(250,242,243,.07);font:400 9.3pt/1.4 var(--sans);color:#e2d6d9}
+.p8 li .ic{flex:0 0 3.6mm;height:3.6mm;border-radius:50%;margin-top:.3mm;display:flex;align-items:center;justify-content:center}
+.p8 .done .ic{background:rgba(111,214,163,.16)}
+.p8 .next .ic{border:.3mm solid rgba(240,180,92,.7)}
+.p8 .next li{color:#cbbfc2}
+.p8 .note{position:absolute;left:16mm;right:16mm;top:230mm;display:flex;gap:8mm;align-items:center;padding:5mm 6mm;border-radius:3mm;background:rgba(250,242,243,.05);border:.25mm solid var(--line-d)}
+.p8 .note .t{font-family:var(--serif);font-weight:330;font-size:13pt;line-height:1.3;color:var(--ivory);flex:1}
+
+/* ---------- P9 WHY ---------- */
+.p9 .head{position:absolute;left:16mm;top:20mm;width:178mm}
+.p9 .head h2{margin-top:6mm;width:150mm}
+.p9 .map{position:absolute;left:16mm;top:62mm;width:102mm;height:102mm}
+.p9 .map svg{width:100%;height:100%;overflow:visible}
+.p9 .mapnote{position:absolute;left:16mm;top:177mm;width:100mm}
+.p9 .edge{position:absolute;left:128mm;top:62mm;width:66mm}
+.p9 .edge .item{padding:3.6mm 0;border-top:.25mm solid var(--line)}
+.p9 .edge .item:first-child{border-top:.25mm solid var(--ink)}
+.p9 .edge .t{font-family:var(--serif);font-weight:420;font-size:12.88pt;letter-spacing:-.01em;line-height:1.2}
+.p9 .edge p{font:400 8.51pt/1.5 var(--sans);color:#5a4f53;margin-top:1.4mm}
+.p9 .band{position:absolute;left:0;right:0;top:204mm;bottom:0;background:var(--ink);color:var(--ivory)}
+.p9 .band .in{position:absolute;left:16mm;right:16mm;top:16mm;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:8mm}
+.p9 .band .k{font:600 6.72pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#ef5d70}
+.p9 .band .v{font-family:var(--serif);font-weight:330;font-size:14.5pt;line-height:1.28;margin-top:3mm;letter-spacing:-.01em}
+
+/* ---------- P10 BUSINESS ---------- */
+.p10{background:var(--paper)}
+.p10 .head{position:absolute;left:16mm;top:20mm;width:178mm}
+.p10 .head h2{margin-top:6mm;width:160mm}
+.p10 .who{position:absolute;left:16mm;right:16mm;top:60mm;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:.25mm solid var(--ink)}
+.p10 .who>div{padding:4mm 5mm 4mm 0}
+.p10 .who>div+div{padding-left:5mm;border-left:.25mm solid var(--line)}
+.p10 .who .k{font:600 6.72pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--crimson)}
+.p10 .who .v{font-family:var(--serif);font-size:12.5pt;font-weight:380;line-height:1.25;margin-top:2.6mm;letter-spacing:-.01em}
+.p10 .who p{font:400 8.29pt/1.45 var(--sans);color:#5a4f53;margin-top:1.8mm}
+.p10 .rev{position:absolute;left:16mm;right:16mm;top:104mm;display:grid;grid-template-columns:74mm 1fr;column-gap:10mm}
+.p10 .rev .ring{width:74mm;height:74mm;position:relative}
+.p10 .rev .ring svg{width:100%;height:100%}
+.p10 .rev .streams .s{display:grid;grid-template-columns:9mm 1fr auto;align-items:baseline;padding:2.2mm 0;border-bottom:.25mm solid var(--line)}
+.p10 .rev .streams .s:first-child{border-top:.25mm solid var(--line)}
+.p10 .rev .streams .i{font-family:var(--serif);font-style:italic;font-size:12pt;color:var(--crimson);font-weight:300}
+.p10 .rev .streams .t{font:600 9.41pt/1.3 var(--sans)}
+.p10 .rev .streams .d{font:400 8.06pt/1.45 var(--sans);color:#5a4f53;margin-top:.8mm}
+.p10 .rev .streams .ty{font:600 6.5pt/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.p10 .rev .pricing{margin-top:3mm;font:400 8.29pt/1.5 var(--sans);color:#5a4f53}
+.p10 .gtm{position:absolute;left:0;right:0;top:196mm;height:101mm;background:linear-gradient(180deg,#fbe9ec 0%,#f6dde2 100%)}
+.p10 .gtm .in{position:absolute;left:16mm;right:16mm;top:7mm}
+.p10 .gtm h3{margin-top:4mm}
+.p10 .gtm .steps{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:6mm;margin-top:5mm;position:relative}
+.p10 .gtm .st .n{font-family:var(--serif);font-weight:300;font-size:30pt;line-height:1;color:var(--crimson-deep);letter-spacing:-.03em}
+.p10 .gtm .st .t{font:600 9.63pt/1.3 var(--sans);margin-top:2.6mm}
+.p10 .gtm .st p{font:400 8.29pt/1.5 var(--sans);color:#5a4f53;margin-top:1.4mm}
+.p10 .gtm .val{margin-top:5mm;display:flex;gap:6mm;align-items:flex-start;border-top:.25mm solid rgba(157,23,48,.25);padding-top:5mm}
+.p10 .gtm .val .k{font:600 6.72pt/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--crimson-deep);width:34mm;flex:none}
+.p10 .gtm .val p{font:400 8.74pt/1.55 var(--sans);color:#4a3f43}
+
+/* ---------- P11 ROADMAP ---------- */
+.p11 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.p11 .head{position:absolute;left:16mm;top:20mm;width:178mm}
+.p11 .head h2{margin-top:6mm;font-size:36pt}
+.p11 .head .lead{margin-top:5mm;width:110mm}
+.p11 .road{position:absolute;left:0;right:0;top:78mm;height:190mm}
+.p11 .road svg{position:absolute;inset:0;width:100%;height:100%}
+.p11 .ms{position:absolute;width:70mm}
+.p11 .ms .y{font:600 6.94pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#ef5d70}
+.p11 .ms .t{font-family:var(--serif);font-weight:360;font-size:15pt;margin-top:2mm;color:var(--ivory);letter-spacing:-.01em}
+.p11 .ms p{font:400 8.51pt/1.5 var(--sans);color:#c9bcc0;margin-top:1.6mm}
+.p11 .ms .gate{white-space:nowrap;display:inline-block;margin-top:2mm;font:500 6.72pt/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#f0b45c;border:.25mm solid rgba(240,180,92,.45);padding:1.3mm 2.2mm;border-radius:5mm}
+
+/* ---------- P12 TEAM / CLOSE ---------- */
+.p12 .top{position:absolute;left:0;right:0;top:0;height:150mm;background:var(--paper)}
+.p12 .head{position:absolute;left:16mm;top:20mm;width:178mm}
+.p12 .head h2{margin-top:6mm}
+.p12 .team{position:absolute;left:16mm;right:16mm;top:58mm;display:grid;grid-template-columns:repeat(4,1fr);column-gap:5mm}
+.p12 .m .av{width:16mm;height:16mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13pt;font-weight:380;color:var(--crimson-deep);background:linear-gradient(145deg,#fbe9ec,#f3d4da);letter-spacing:-.02em}
+.p12 .m .n{font-family:var(--serif);font-weight:400;font-size:12.32pt;line-height:1.2;margin-top:4mm;letter-spacing:-.01em}
+.p12 .m .r{font:500 7.17pt/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:1.6mm}
+.p12 .sup{position:absolute;left:16mm;right:16mm;top:100mm;display:grid;grid-template-columns:1fr 1fr 1.25fr;column-gap:5mm;border-top:.25mm solid var(--line);padding-top:6mm}
+.p12 .sup .m .av{background:var(--ink);color:var(--ivory)}
+.p12 .sup .aff{font:400 8.29pt/1.55 var(--sans);color:#5a4f53;padding-top:1mm}
+.p12 .sup .aff b{display:block;font:600 6.72pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--crimson);margin-bottom:2.5mm}
+.p12 .close{position:absolute;left:0;right:0;top:150mm;bottom:0;background:var(--night);color:var(--ivory);overflow:hidden}
+.p12 .close .glow{position:absolute;right:-30mm;top:-30mm;width:150mm;height:150mm;background:radial-gradient(closest-side,rgba(200,30,58,.35),rgba(200,30,58,0));}
+.p12 .close .q{position:absolute;left:16mm;top:16mm;width:140mm;font-size:30pt;color:var(--ivory)}
+.p12 .close .q .it{color:#f0566b}
+.p12 .close .ask{position:absolute;left:16mm;top:56mm;width:96mm}
+.p12 .close .ask ul{list-style:none;margin-top:3mm}
+.p12 .close .ask li{font:400 8.96pt/1.45 var(--sans);color:#d9cdd0;padding:1.8mm 0 1.8mm 5mm;position:relative;border-bottom:.25mm solid rgba(250,242,243,.07)}
+.p12 .close .ask li:before{content:"";position:absolute;left:0;top:3.4mm;width:2.2mm;height:.35mm;background:#ef5d70}
+.p12 .close .qr{position:absolute;right:16mm;top:56mm;width:52mm;text-align:left}
+.p12 .close .qr .box{width:26mm;height:26mm;background:var(--ivory);padding:2mm;border-radius:2mm}
+.p12 .close .qr .box img{width:100%;height:100%;display:block}
+.p12 .close .qr .u{font:500 7.39pt/1.5 var(--sans);color:#d9cdd0;margin-top:3mm;word-break:break-all}
+.p12 .close .logo{position:absolute;left:16mm;bottom:17mm;width:30mm}
+.p12 .close .disc{position:absolute;right:16mm;bottom:17mm;width:110mm;text-align:right;font:400 6.72pt/1.5 var(--sans);color:rgba(250,242,243,.45)}
+</style>
+
+<style>
+/* ================= LIGHT TWIN — overrides ================= */
+.lt{background:#fbf8f7;color:var(--ink)}
+.lt .label .n{color:var(--ink)}
+/* P1 cover */
+.p1.lt .shade{background:linear-gradient(180deg,rgba(252,249,248,.92) 0%,rgba(252,249,248,.55) 36%,rgba(252,249,248,0) 54%,rgba(252,249,248,0) 76%,rgba(252,249,248,.78) 100%)}
+.p1.lt .top-r{color:#85787c}
+.p1.lt .title h1{color:var(--ink)}
+.p1.lt .title h1 .it{color:var(--crimson)}
+.p1.lt .title p{color:#4a3f43}
+.p1.lt .bottom{color:#3d3337}
+.p1.lt .bottom .doc{color:var(--ink)}
+.p1.lt .bottom .doc span{color:#85787c}
+.p1.lt .logo{width:46mm;top:15mm}
+/* P3 challenge */
+.p3.lt .art:after{background:linear-gradient(180deg,rgba(251,248,247,.1) 0%,rgba(251,248,247,0) 50%,rgba(251,248,247,0) 72%,#fbf8f7 100%),linear-gradient(100deg,rgba(251,248,247,.85) 0%,rgba(251,248,247,.45) 38%,rgba(251,248,247,0) 60%)}
+.p3.lt .stat{border-top-color:var(--line)}
+.p3.lt .stat:not(:nth-child(3n+1)){border-left-color:var(--line)}
+.p3.lt .num{color:var(--ink)}
+.p3.lt .num small{color:var(--crimson)}
+.p3.lt .num.red{color:var(--crimson)}
+.p3.lt .num small[style]{color:#85787c!important}
+.p3.lt .stat p{color:#5a4f53}
+.p3.lt .stat p b{color:var(--ink)}
+.p3.lt .closing .q{color:var(--ink)}
+.p3.lt .grid{top:126mm}
+/* P5 solution */
+.p5.lt .art:after{background:linear-gradient(180deg,rgba(251,248,247,.6) 0%,rgba(251,248,247,0) 30%,rgba(251,248,247,0) 52%,rgba(251,248,247,.7) 80%,#fbf8f7 100%)}
+.p5.lt .pillar .rn{color:var(--crimson)}
+.p5.lt .pillar .t{color:var(--ink)}
+.p5.lt .pillar p{color:#4a3f43}
+.p5.lt .tri{border-color:var(--line)}
+.p5.lt .tri .stmt{color:var(--ink)}
+.p5.lt .tri .stmt .it{color:var(--crimson)}
+/* P8 stage */
+.p8.lt{background:radial-gradient(120% 70% at 85% 8%,#fbe3e7 0%,#f8f1ef 48%,#f6f2f0 100%)}
+.p8.lt .colh{border-bottom-color:var(--line)}
+.p8.lt .colh .t{color:var(--ink)}
+.p8.lt .colh .s{color:#17945c}
+.p8.lt .colh .s.next{color:#b45f06}
+.p8.lt li{color:#3d3337;border-bottom-color:rgba(28,18,22,.08)}
+.p8.lt .next li{color:#4a3f43}
+.p8.lt .done .ic{background:#e2f3e9}
+.p8.lt .next .ic{border-color:#d9a25a}
+.p8.lt .note{background:#fff;border-color:rgba(28,18,22,.08);box-shadow:0 10mm 20mm -12mm rgba(58,16,24,.25)}
+.p8.lt .note .t{color:var(--ink)}
+.p8.lt .note .t .it{color:var(--crimson)}
+/* P9 band */
+.L .p9 .band{background:linear-gradient(120deg,#c81e3a 0%,#9d1730 100%);color:#fff}
+.L .p9 .band .k{color:rgba(255,255,255,.72)}
+.L .p9 .band .folio{color:rgba(255,255,255,.7)}
+.L .p9 .band .folio .pn{color:#fff}
+.L .p9 .band .folio .mid{background:rgba(255,255,255,.28)}
+/* P11 roadmap */
+.p11.lt{background:linear-gradient(180deg,#fbf8f7 0%,#f8eeee 100%)}
+.p11.lt .bg{opacity:.3}
+.p11.lt .ms .y{color:var(--crimson)}
+.p11.lt .ms .t{color:var(--ink)}
+.p11.lt .ms p{color:#5a4f53}
+.p11.lt .ms .gate{color:#a35406;border-color:rgba(180,95,6,.4);background:rgba(255,255,255,.6)}
+/* P12 close */
+.L .p12 .close{background:linear-gradient(160deg,#fbe9ec 0%,#f7dfe3 55%,#f3d3d9 100%);color:var(--ink)}
+.L .p12 .close .glow{background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0))}
+.L .p12 .close .q{color:var(--ink)}
+.L .p12 .close .q .it{color:var(--crimson)}
+.L .p12 .close .label{color:var(--crimson-deep)}
+.L .p12 .close .ask li{color:#3d3337;border-bottom-color:rgba(157,23,48,.14)}
+.L .p12 .close .ask li:before{background:var(--crimson)}
+.L .p12 .close .qr .box{background:#fff;box-shadow:0 6mm 14mm -6mm rgba(157,23,48,.35)}
+.L .p12 .close .qr .u{color:#3d3337}
+.L .p12 .close .disc{color:#85787c}
+.L .p12 .close .logo{width:34mm}
+</style>
+</head>
+<body class="L">
+
+<!-- ============ 1 · COVER ============ -->
+<section class="page lt p1">
+  <img class="img-cover" src="assets/art-cover-light.jpg" alt="">
+  <div class="shade"></div>
+  <img class="logo" src="assets/logo-clean.png" alt="SCDAid">
+  <div class="top-r">Company Profile<br>2026</div>
+  <div class="title">
+    <div class="label">AI-powered clinical decision support</div>
+    <h1 class="display">Precision for<br>the <span class="it">hardest hour.</span></h1>
+    <p>Safety-first, patient-specific opioid selection for adults in sickle cell vaso-occlusive crisis.</p>
+  </div>
+  <div class="bottom">
+    <div class="doc">A student-led, early-stage<br>health-tech venture<span>Kingdom of Saudi Arabia</span></div>
+    <div style="text-align:right">Pharmacogenomics<br>Clinical safety<br>Artificial intelligence</div>
+  </div>
+</section>
+
+<!-- ============ 2 · ABOUT ============ -->
+<section class="page p2">
+  <div class="art"><img src="assets/art-pair.jpg" alt="">
+    <div class="cap">Healthy red blood cell</div><div class="cap cap2">Sickled red blood cell</div></div>
+  <div class="intro">
+    <div>
+      <div class="label"><span class="n">01</span>About SCDAid</div>
+      <h2 class="display h2">Clinical pharmacy, engineered into <span class="it red">one clear decision.</span></h2>
+    </div>
+    <div>
+      <p class="lead">SCDAid is a student-led, early-stage health-tech venture founded by clinical pharmacy students in Saudi Arabia.</p>
+      <div class="body" style="margin-top:4mm">
+        <p>We are building an AI-powered clinical decision-support platform that helps clinicians choose the right opioid, safely, for adults in sickle cell vaso-occlusive crisis (VOC).</p>
+        <p>The platform brings together the factors that shape that choice — organ function, current medicines, CYP2D6 genetics, prior response and allergy — and turns them into one explained recommendation. The clinician always decides.</p>
+      </div>
+    </div>
+  </div>
+  <div class="vm">
+    <div><div class="k">Our vision</div><div class="v">A future in which every sickle cell pain crisis is met with a treatment decision as individual as the patient.</div></div>
+    <div><div class="k">Our mission</div><div class="v">To give clinicians safety-first, patient-specific support for opioid selection — grounded in Saudi evidence and proven before it reaches the bedside.</div></div>
+  </div>
+  <div class="snap">
+    <div><div class="k">Focus</div><div class="v">Adult VOC in emergency care</div></div>
+    <div><div class="k">Stage</div><div class="v">Functional prototype</div></div>
+    <div><div class="k">Model</div><div class="v">B2B, hospital-licensed</div></div>
+    <div><div class="k">Home market</div><div class="v">Saudi Arabia</div></div>
+  </div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">02</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 3 · PROBLEM ============ -->
+<section class="page lt p3">
+  <div class="art"><img src="assets/art-cluster-light.jpg" alt=""></div>
+  <div class="head">
+    <div class="label"><span class="n">02</span>The challenge</div>
+    <h2 class="display">A common disease.<br><span class="it">A relentless crisis.</span></h2>
+  </div>
+  <div class="grid">
+    <div class="stat"><div class="num">4.2<small>%</small></div><p>of Saudi adults screened before marriage carry the <b>sickle cell trait</b>; 0.26% have the disease.<sup class="r">1</sup></p></div>
+    <div class="stat"><div class="num"><small style="font-size:.38em;margin:0 1mm 0 0;color:#c9bcc0;letter-spacing:.02em">UP TO</small>27<small>%</small></div><p>sickle cell trait prevalence in some regions, where up to <b>2.6% live with the disease</b>.<sup class="r">1</sup></p></div>
+    <div class="stat"><div class="num red">20,508</div><p><b>emergency visits</b> for acute vaso-occlusive crisis by 421 patients at National Guard acute-care centres, 2016–2021.<sup class="r">2</sup></p></div>
+    <div class="stat"><div class="num">4.7<small>h</small></div><p>average length of each of those <b>emergency visits</b>.<sup class="r">2</sup></p></div>
+    <div class="stat"><div class="num">39.2<small>%</small></div><p>of VOC visits were followed by a <b>return to the emergency department within 72 hours</b> in a Riyadh single-centre study.<sup class="r">3</sup></p></div>
+    <div class="stat"><div class="num red" style="font-size:26pt;padding-top:3.5mm">SAR 181,899</div><p>average <b>annual societal cost per adult patient</b>, including healthcare and lost productivity.<sup class="r">4</sup></p></div>
+  </div>
+  <div class="closing">
+    <div class="q">Vaso-occlusive crisis is the main reason people with sickle cell disease come to the emergency department.<sup class="r">2</sup> Relief cannot wait — and the first opioid decision is rarely simple.</div>
+  </div>
+  <div class="refs"><b>1</b> Jastaniah W. Ann Saudi Med 2011;31(3):289–293, citing the Saudi Premarital Screening Program. &nbsp; <b>2</b> Aljuaed SM et al. Ann Saudi Med 2025;45(3):190–197. &nbsp; <b>3</b> Alageel MK et al. BMC Emerg Med 2025;25:33 (120 VOC visits). &nbsp; <b>4</b> Shdaifat E et al. Value Health Reg Issues 2025 (217 adults, Eastern Region).</div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">03</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 4 · UNMET NEED ============ -->
+<section class="page p4">
+  <div class="head">
+    <div class="label"><span class="n">03</span>The unmet need</div>
+    <h2 class="display h2">One decision. <span class="it red">Too many variables</span> to hold at once.</h2>
+  </div>
+  <p class="lead">In a crisis, the opioid choice should reflect the whole patient. Yet the information that shapes it sits in different places — the lab results, the medication list, the genetic report, the patient’s history.</p>
+  <div class="side">
+    <div class="big">86<small>%</small></div>
+    <p class="body">of patients in a Saudi multicentre study received morphine. Opioid use differed by region, and the authors called for <b>standardised pain-management protocols</b>.<sup class="r">2</sup></p>
+  </div>
+  <div class="constellation">
+    <svg viewBox="0 0 210 130" xmlns="http://www.w3.org/2000/svg" font-family="InterV, Inter, sans-serif">
+      <defs>
+        <radialGradient id="core" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#e2394f"/><stop offset="1" stop-color="#9d1730"/></radialGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#c81e3a" stop-opacity=".18"/><stop offset="1" stop-color="#c81e3a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="105" cy="64" r="58" fill="url(#halo)"/>
+      <circle cx="105" cy="64" r="44" fill="none" stroke="#1c1216" stroke-opacity=".14" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+      <circle cx="105" cy="64" r="30" fill="none" stroke="#1c1216" stroke-opacity=".1" stroke-width=".25"/>
+      <!-- spokes -->
+      <g stroke="#c81e3a" stroke-opacity=".55" stroke-width=".3">
+        <line x1="105" y1="64" x2="105" y2="20"/><line x1="105" y1="64" x2="136.1" y2="32.9"/><line x1="105" y1="64" x2="149" y2="64"/><line x1="105" y1="64" x2="136.1" y2="95.1"/>
+        <line x1="105" y1="64" x2="105" y2="108"/><line x1="105" y1="64" x2="73.9" y2="95.1"/><line x1="105" y1="64" x2="61" y2="64"/><line x1="105" y1="64" x2="73.9" y2="32.9"/>
+      </g>
+      <g fill="#faf7f6" stroke="#c81e3a" stroke-width=".45">
+        <circle cx="105" cy="20" r="2.2"/><circle cx="136.1" cy="32.9" r="2.2"/><circle cx="149" cy="64" r="2.2"/><circle cx="136.1" cy="95.1" r="2.2"/>
+        <circle cx="105" cy="108" r="2.2"/><circle cx="73.9" cy="95.1" r="2.2"/><circle cx="61" cy="64" r="2.2"/><circle cx="73.9" cy="32.9" r="2.2"/>
+      </g>
+      <circle cx="105" cy="64" r="15" fill="url(#core)"/>
+      <text x="105" y="62.2" text-anchor="middle" font-size="3.3" font-weight="600" fill="#fff" letter-spacing=".25">FIRST OPIOID</text>
+      <text x="105" y="66.6" text-anchor="middle" font-size="3.3" font-weight="600" fill="#fff" letter-spacing=".25">DECISION</text>
+      <g font-size="3.4" fill="#1c1216" font-weight="600">
+        <text x="105" y="13.5" text-anchor="middle">Kidney function</text>
+        <text x="140" y="29" >Liver function</text>
+        <text x="153.5" y="62.6">Current medicines</text><text x="153.5" y="67" font-weight="400" fill="#85787c">&amp; interactions</text>
+        <text x="140" y="99.5">CYP2D6 genetics</text>
+        <text x="105" y="116" text-anchor="middle">Previous opioid response</text>
+        <text x="70" y="99.5" text-anchor="end">Allergy &amp; intolerance</text>
+        <text x="56.5" y="62.6" text-anchor="end">Pregnancy &amp;</text><text x="56.5" y="67" text-anchor="end">breastfeeding</text>
+        <text x="70" y="29" text-anchor="end">Breathing risk &amp; tolerance</text>
+      </g>
+    </svg>
+  </div>
+  <div class="quote">
+    <div class="q display">The right opioid should depend on <span class="it">the patient</span> — not on where they happen to be treated.</div>
+  </div>
+  <div class="refs" style="bottom:17mm;opacity:.9"><b>2</b> Aljuaed SM et al. Trends in pain management of sickle cell disease patients presenting with acute vaso-occlusive crises: a multi-center retrospective study in Saudi Arabia. Ann Saudi Med 2025;45(3):190–197.</div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">04</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 5 · SOLUTION ============ -->
+<section class="page lt p5">
+  <div class="art"><img src="assets/art-dna-light.jpg" alt=""></div>
+  <div class="head">
+    <div class="label"><span class="n">04</span>Our solution</div>
+    <h2 class="display">The whole patient,<br>turned into <span class="it red">one clear<br>recommendation.</span></h2>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><div class="rn">i.</div><div class="t">Safety first</div><div class="rule"></div><p>Every opioid is screened against clinical safety rules before any ranking. Options are classed Eligible, Caution or Avoid — and Avoid options are never recommended.</p></div>
+    <div class="pillar"><div class="rn">ii.</div><div class="t">Genetics in context</div><div class="rule"></div><p>A patient’s CYP2D6 result is read together with their current medicines, so a medicine-driven change in how opioids are processed is not missed.</p></div>
+    <div class="pillar"><div class="rn">iii.</div><div class="t">Personal prediction</div><div class="rule"></div><p>AI estimates the expected pain reduction for each safe option, and a built-in calculator proposes a guideline-based dose for clinician verification.</p></div>
+  </div>
+  <div class="tri">
+    <div class="stmt">Built to support clinical judgement — <span class="it">never to replace it.</span></div>
+    <div class="chips"><span class="chip g">Eligible</span><span class="chip a">Caution</span><span class="chip r">Avoid</span></div>
+  </div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">05</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 6 · PRODUCT ============ -->
+<section class="page p6">
+  <div class="head">
+    <div class="label"><span class="n">05</span>The product</div>
+    <h2 class="display h2">A recommendation a clinician can <span class="it red">read in seconds.</span></h2>
+    <p class="lead" style="margin-top:6mm;width:112mm">Enter the patient’s details once. SCDAid returns one preferred option with its dose, the reasoning behind it, safe alternatives and what to watch for.</p>
+  </div>
+  <div class="laptop">
+    <div class="lid"><div class="screen"><img src="assets/ui-assessment.jpg" alt="SCDAid patient assessment and recommendation screen"></div></div>
+    <div class="base"></div><div class="shadow"></div>
+  </div>
+  <div class="panel"><img src="assets/ui-panel.jpg" alt="SCDAid recommendation results panel"></div>
+  <div class="pinlabel" style="right:6.2mm;top:88.5mm">1</div>
+  <div class="pinlabel" style="right:6.2mm;top:98.7mm">2</div>
+  <div class="pinlabel" style="right:6.2mm;top:108.7mm">3</div>
+  <div class="pinlabel" style="right:6.2mm;top:117.7mm">4</div>
+  <div class="pinlabel" style="right:6.2mm;top:129.7mm">5</div>
+  <div class="pinlabel" style="right:6.2mm;top:150.1mm">6</div>
+  <div class="pinlabel" style="right:6.2mm;top:160.5mm">7</div>
+  <div class="pinlabel" style="right:6.2mm;top:170.0mm">8</div>
+  <div class="cap">Live SCDAid prototype · fictional demonstration patient</div>
+  <div class="callouts">
+    <div><div class="n">1</div><div class="t">Top recommendation</div><div class="d">The preferred opioid and route, with its safety class.</div></div>
+    <div><div class="n">2</div><div class="t">Calculated dose</div><div class="d">A guideline-based proposal for clinician verification.</div></div>
+    <div><div class="n">3</div><div class="t">Predicted pain reduction</div><div class="d">The AI estimate over the reassessment window.</div></div>
+    <div><div class="n">4</div><div class="t">Why this option?</div><div class="d">The reasoning, in plain clinical language.</div></div>
+    <div><div class="n">5</div><div class="t">Ranked alternatives</div><div class="d">Other safe options, each with its own class.</div></div>
+    <div><div class="n">6</div><div class="t">Not recommended</div><div class="d">Avoid options, shown with the reason.</div></div>
+    <div><div class="n">7</div><div class="t">Safety alerts</div><div class="d">Genetic, interaction and organ-function flags.</div></div>
+    <div><div class="n">8</div><div class="t">Reassessment plan</div><div class="d">What to monitor, and when to reassess.</div></div>
+  </div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">06</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 7 · HOW IT WORKS ============ -->
+<section class="page p7">
+  <div class="head">
+    <div class="label"><span class="n">06</span>How it works</div>
+    <h2 class="display h2">From bedside data to a <span class="it red">ranked, explained choice</span> — in four steps.</h2>
+  </div>
+  <div class="flow">
+    <svg viewBox="0 0 210 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="arc7" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#c81e3a" stop-opacity=".15"/><stop offset=".55" stop-color="#c81e3a"/><stop offset="1" stop-color="#9d1730"/></linearGradient>
+      </defs>
+      <path d="M-4 138 C 40 132, 70 118, 98 92 S 150 28, 214 8" fill="none" stroke="url(#arc7)" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M-4 138 C 40 132, 70 118, 98 92 S 150 28, 214 8" fill="none" stroke="#c81e3a" stroke-opacity=".12" stroke-width="5"/>
+      <g fill="#fff" stroke="#c81e3a" stroke-width=".6">
+        <circle cx="34" cy="129.5" r="2.2"/><circle cx="80" cy="108" r="2.2"/><circle cx="121" cy="65" r="2.2"/>
+      </g>
+      <circle cx="170" cy="23" r="3.6" fill="#c81e3a"/><circle cx="170" cy="23" r="7" fill="#c81e3a" fill-opacity=".15"/>
+    </svg>
+    <div class="step" style="left:16mm;top:68mm;width:44mm"><div class="no">01</div><div class="t">Assess</div><p>Structured entry of the crisis, breathing risk, kidney and liver function, current medicines, history and CYP2D6 result.</p></div>
+    <div class="step" style="left:90mm;top:105mm;width:58mm"><div class="no">02</div><div class="t">Screen</div><p>Clinical rules class every opioid as Eligible, Caution or Avoid — covering allergy, organ function, interactions, genetics, pregnancy and breastfeeding.</p></div>
+    <div class="step" style="left:64mm;top:12mm;width:48mm"><div class="no">03</div><div class="t">Rank</div><p>Among the safe options, AI predicts each one’s pain reduction. Caution never outranks Eligible; Avoid is excluded.</p></div>
+    <div class="step" style="left:152mm;top:42mm;width:44mm"><div class="no">04</div><div class="t">Recommend</div><p>One preferred option, a proposed dose, alternatives, alerts and a reassessment plan. The clinician decides.</p></div>
+  </div>
+  <div class="paths">
+    <div class="path iv"><div class="k">Severe crisis · pain 7–10</div><div class="t">Intravenous pathway</div><div class="drugs">Morphine · Hydromorphone · Fentanyl · Tramadol</div></div>
+    <div class="path"><div class="k">Moderate crisis · pain 4–6</div><div class="t">Oral pathway</div><div class="drugs">Morphine · Oxycodone · Codeine · Tramadol</div></div>
+  </div>
+  <div class="tag">Six opioids · two clinical pathways · one consistent safety logic</div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">07</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 8 · STAGE ============ -->
+<section class="page lt p8">
+  <img src="assets/ui-browser-light.png" alt="SCDAid prototype home screen" style="position:absolute;right:-32mm;top:9mm;width:131mm">
+  <div class="head">
+    <div class="label"><span class="n">07</span>Where we stand</div>
+    <h2 class="display">Built. Working.<br><span class="it red">Ready for clinical validation.</span></h2>
+  </div>
+  <div class="cols">
+    <div class="done">
+      <div class="colh"><span class="t">Completed</span><span class="s">Live in the prototype</span></div>
+      <ul>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Interactive web platform, published online</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Structured patient assessment</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clinical safety rules: Eligible · Caution · Avoid</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CYP2D6 interpretation, adjusted for current medicines</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>AI-predicted pain reduction for each safe option</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Guideline-based dose calculator with kidney and liver safeguards</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Explained recommendation, safety alerts and reassessment plan</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Four demonstration patient cases</li>
+        <li><span class="ic"><svg width="7" height="7" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#17945c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Expert Insights channel for clinician feedback</li>
+      </ul>
+    </div>
+    <div class="next">
+      <div class="colh"><span class="t">Next</span><span class="s next">Development goals</span></div>
+      <ul>
+        <li><span class="ic"></span>Usability testing with emergency clinicians and pharmacists</li>
+        <li><span class="ic"></span>Independent expert review of the clinical logic</li>
+        <li><span class="ic"></span>Pilot design, ethics approval and data access</li>
+        <li><span class="ic"></span>Clinical validation with real-world patient data</li>
+        <li><span class="ic"></span>Regulatory review under Saudi software-as-a-medical-device requirements</li>
+        <li><span class="ic"></span>Hospital system integration</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <div class="t">SCDAid is a functional proof-of-concept, developed and tested with simulated patient cases. <span class="it">Clinical validation is our next milestone.</span></div>
+  </div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">08</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 9 · WHY SCDAID ============ -->
+<section class="page p9">
+  <div class="head">
+    <div class="label"><span class="n">08</span>Why SCDAid</div>
+    <h2 class="display h2">Focused where existing tools are <span class="it red">general.</span></h2>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" font-family="InterV, Inter, sans-serif">
+      <rect x="0" y="0" width="100" height="100" fill="#fff" rx="1.5"/>
+      <rect x="50" y="0" width="50" height="50" fill="#fbe9ec" rx="0"/>
+      <line x1="50" y1="0" x2="50" y2="100" stroke="#1c1216" stroke-opacity=".12" stroke-width=".25"/>
+      <line x1="0" y1="50" x2="100" y2="50" stroke="#1c1216" stroke-opacity=".12" stroke-width=".25"/>
+      <g font-size="2.5" font-weight="600" letter-spacing=".35" fill="#85787c">
+        <text x="3" y="97">GENERAL · SINGLE CHECK</text>
+        <text x="97" y="4.8" text-anchor="end" fill="#9d1730">VOC-SPECIFIC · INTEGRATED</text>
+      </g>
+      <g font-size="2.6" fill="#85787c" font-weight="500">
+        <text x="50" y="106" text-anchor="middle">Single check  →  Integrated, patient-specific decision</text>
+        <text x="-50" y="-3.5" text-anchor="middle" transform="rotate(-90)">General use  →  Built for sickle cell crisis</text>
+      </g>
+      <g font-size="3.1" fill="#1c1216" font-weight="500">
+        <circle cx="16" cy="78" r="1.6" fill="#1c1216" fill-opacity=".35"/><text x="19" y="79">Clinical guidelines</text>
+        <circle cx="24" cy="66" r="1.6" fill="#1c1216" fill-opacity=".35"/><text x="27" y="67">Drug-interaction references</text>
+        <circle cx="12" cy="88" r="1.6" fill="#1c1216" fill-opacity=".35"/><text x="15" y="89">Pharmacogenomic guidance</text>
+        <circle cx="62" cy="72" r="1.6" fill="#1c1216" fill-opacity=".35"/><text x="65" y="73">Hospital EHR alerts</text>
+      </g>
+      <circle cx="80" cy="20" r="9" fill="#c81e3a" fill-opacity=".12"/>
+      <circle cx="80" cy="20" r="3.4" fill="#c81e3a"/>
+      <text x="80" y="31.5" text-anchor="middle" font-family="Fraunces, serif" font-size="5" font-weight="420" fill="#9d1730">SCDAid</text>
+    </svg>
+  </div>
+  <p class="mapnote small">Illustrative positioning. Guidelines, interaction references and pharmacogenomic guidance remain essential sources; SCDAid brings them together for one specific decision.</p>
+  <div class="edge">
+    <div class="item"><div class="t">One high-stakes decision</div><p>Purpose-built for opioid selection in sickle cell crisis, not a general alert system.</p></div>
+    <div class="item"><div class="t">Safety before AI</div><p>Rules screen every option first; a prediction can never override a safety rule.</p></div>
+    <div class="item"><div class="t">Genetics in context</div><p>CYP2D6 is read alongside the medicines that can change it.</p></div>
+    <div class="item"><div class="t">Explainable by design</div><p>Every recommendation shows its reasons, its alternatives and what to avoid.</p></div>
+    <div class="item"><div class="t">Saudi evidence from day one</div><p>Designed around Saudi clinical data and practice.</p></div>
+  </div>
+  <div class="band"><div class="in">
+    <div><div class="k">For clinicians</div><div class="v">Every relevant check, in one view, at the moment of decision.</div></div>
+    <div><div class="k">For patients</div><div class="v">A first opioid matched to their body, their medicines and their history.</div></div>
+    <div><div class="k">For hospitals</div><div class="v">A consistent, guideline-informed approach where practice varies.</div></div>
+  </div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">09</span><div class="mid"></div></div>
+  </div>
+</section>
+
+<!-- ============ 10 · BUSINESS MODEL ============ -->
+<section class="page p10">
+  <div class="head">
+    <div class="label"><span class="n">09</span>Market &amp; business model</div>
+    <h2 class="display h2">A B2B platform for hospitals — <span class="it red">earning trust before scale.</span></h2>
+  </div>
+  <div class="who">
+    <div><div class="k">Customer</div><div class="v">Hospitals and health systems</div><p>Institutions that manage sickle cell crises in emergency and haematology care.</p></div>
+    <div><div class="k">Users</div><div class="v">The clinical team at the bedside</div><p>Emergency physicians, clinical pharmacists and haematology teams.</p></div>
+    <div><div class="k">Beachhead</div><div class="v">Saudi Arabia’s highest-burden regions</div><p>Starting where sickle cell disease is most prevalent — the Eastern and southwestern provinces<sup class="r">1</sup> — then national scale.</p></div>
+  </div>
+  <div class="rev">
+    <div class="ring">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" font-family="InterV, Inter, sans-serif">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2394f"/><stop offset="1" stop-color="#9d1730"/></linearGradient></defs>
+        <g fill="none" stroke-width="6">
+          <path d="M51.2 4 A46 46 0 0 1 96 48.8" stroke="url(#rg)"/>
+          <path d="M96 51.2 A46 46 0 0 1 51.2 96" stroke="#3a1018"/>
+          <path d="M48.8 96 A46 46 0 0 1 4 51.2" stroke="#e2394f" stroke-opacity=".55"/>
+          <path d="M4 48.8 A46 46 0 0 1 48.8 4" stroke="#e9c3ca"/>
+        </g>
+        <g font-family="Fraunces, serif" font-style="italic" font-size="5" fill="#fff" text-anchor="middle">
+          <text x="82.5" y="19.5">a</text><text x="82.5" y="84.5" >b</text><text x="17.5" y="84.5" fill="#3a1018">c</text><text x="17.5" y="19.5" fill="#3a1018">d</text>
+        </g>
+        <text x="50" y="45" text-anchor="middle" font-family="Fraunces, serif" font-size="9.5" font-weight="330" fill="#1c1216">Recurring</text>
+        <text x="50" y="55" text-anchor="middle" font-family="Fraunces, serif" font-size="9.5" font-weight="330" font-style="italic" fill="#c81e3a">licence model</text>
+        <text x="50" y="64" text-anchor="middle" font-size="3" font-weight="600" letter-spacing=".5" fill="#85787c">FOUR PROPOSED STREAMS</text>
+      </svg>
+    </div>
+    <div>
+      <div class="streams">
+        <div class="s"><span class="i">a.</span><div><div class="t">Annual institutional licence</div><div class="d">Subscription per hospital site, the core recurring revenue.</div></div><span class="ty">Recurring</span></div>
+        <div class="s"><span class="i">b.</span><div><div class="t">Implementation &amp; integration</div><div class="d">One-time onboarding and connection to hospital systems.</div></div><span class="ty">One-time</span></div>
+        <div class="s"><span class="i">c.</span><div><div class="t">Support, updates &amp; model monitoring</div><div class="d">Maintenance, safety updates and performance oversight.</div></div><span class="ty">Recurring</span></div>
+        <div class="s"><span class="i">d.</span><div><div class="t">Add-on modules</div><div class="d">New capabilities licensed as the platform expands.</div></div><span class="ty">Expansion</span></div>
+      </div>
+      <p class="pricing">Pricing will be set after the validation pilot, based on measured clinical and operational value. Hospitals and health systems are the paying customers — never patients.</p>
+    </div>
+  </div>
+  <div class="gtm"><div class="in">
+    <div class="label">Go-to-market</div>
+    <h3 class="h3">Prove value in one emergency department, then grow through networks.</h3>
+    <div class="steps">
+      <div class="st"><div class="n">01</div><div class="t">Validation pilot</div><p>A partner emergency department, an approved study and measured outcomes.</p></div>
+      <div class="st"><div class="n">02</div><div class="t">Hospital groups</div><p>Expansion across multi-site public and private hospital networks.</p></div>
+      <div class="st"><div class="n">03</div><div class="t">National scale</div><p>Health-system partnerships and integration into national care pathways.</p></div>
+    </div>
+    <div class="val"><div class="k">What we will measure</div><p>Pain-score change, time to treatment and unsafe recommendations — then return visits, admissions and length of stay. Value is claimed only once it has been measured.</p></div>
+  </div></div>
+  <div class="refs" style="bottom:17mm"><b>1</b> Jastaniah W. Epidemiology of sickle cell disease in Saudi Arabia. Ann Saudi Med 2011;31(3):289–293.</div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">10</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 11 · ROADMAP ============ -->
+<section class="page lt p11">
+  <img class="bg" src="assets/art-bokeh-light.jpg" alt="">
+  <div class="head">
+    <div class="label"><span class="n">10</span>Roadmap &amp; vision</div>
+    <h2 class="display">Validate first.<br><span class="it red">Then scale.</span></h2>
+    <p class="lead">A five-year plan in which each stage moves forward only after its validation gate is met.</p>
+  </div>
+  <div class="road">
+    <svg viewBox="0 0 210 190" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="arc11" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c81e3a"/><stop offset="1" stop-color="#c81e3a" stop-opacity=".3"/></linearGradient>
+        <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <path d="M 14 188 C 16.0 186.3, 17.7 184.3, 26 178 C 34.3 171.7, 51.7 159.7, 64 150 C 76.3 140.3, 89.3 130.7, 100 120 C 110.7 109.3, 119.3 97.3, 128 86 C 136.7 74.7, 143.0 63.3, 152 52 C 161.0 40.7, 174.0 26.0, 182 18 C 190.0 10.0, 197.0 6.3, 200 4" fill="none" stroke="#c81e3a" stroke-opacity=".22" stroke-width="3" filter="url(#gl)"/>
+      <path d="M 14 188 C 16.0 186.3, 17.7 184.3, 26 178 C 34.3 171.7, 51.7 159.7, 64 150 C 76.3 140.3, 89.3 130.7, 100 120 C 110.7 109.3, 119.3 97.3, 128 86 C 136.7 74.7, 143.0 63.3, 152 52 C 161.0 40.7, 174.0 26.0, 182 18 C 190.0 10.0, 197.0 6.3, 200 4" fill="none" stroke="url(#arc11)" stroke-width=".7"/>
+      <g fill="#ffffff" stroke="#c81e3a" stroke-width=".6">
+        <circle cx="64" cy="150" r="2"/><circle cx="100" cy="120" r="2"/><circle cx="128" cy="86" r="2"/><circle cx="152" cy="52" r="2"/><circle cx="182" cy="18" r="2"/>
+      </g>
+      <circle cx="26" cy="178" r="2.6" fill="#c81e3a"/><circle cx="26" cy="178" r="5.5" fill="#c81e3a" fill-opacity=".2"/>
+    </svg>
+    <div class="ms" style="left:34mm;top:173mm;width:60mm"><div class="y">Today</div><div class="t">Functional prototype</div></div>
+    <div class="ms" style="left:82mm;top:143mm;width:76mm"><div class="y">Year 1</div><div class="t">Clinical validation</div><p>Ethics approval, real patient data, an emergency-department pilot and model recalibration.</p><span class="gate">Gate · accuracy shown on real patients</span></div>
+    <div class="ms" style="left:16mm;top:94mm;width:72mm"><div class="y">Year 2</div><div class="t">Complication prediction</div><p>Risk models for acute chest syndrome and acute kidney injury, with VOC deterioration alerts.</p><span class="gate">Gate · externally validated</span></div>
+    <div class="ms" style="left:136mm;top:90mm;width:60mm"><div class="y">Year 3</div><div class="t">Precision-medicine expansion</div><p>More analgesics and adjuvants, more CPIC-guided enzymes and laboratory biomarkers.</p><span class="gate">Gate · aligned with guidelines</span></div>
+    <div class="ms" style="left:62mm;top:30mm;width:74mm"><div class="y">Year 4</div><div class="t">Hospital integration</div><p>EHR workflow integration, clinician dashboards, SFDA review and multi-site rollout.</p><span class="gate">Gate · live in partner hospitals</span></div>
+    <div class="ms" style="left:166mm;top:40mm;width:34mm"><div class="y">Year 5</div><div class="t">Commercial scaling</div><p>Hospital subscriptions and health-system partnerships.</p></div>
+  </div>
+  <div class="folio"><span>SCDAid · Company Profile 2026</span><span class="pn">11</span><div class="mid"></div></div>
+</section>
+
+<!-- ============ 12 · TEAM & CLOSE ============ -->
+<section class="page p12">
+  <div class="top"></div>
+  <div class="head">
+    <div class="label"><span class="n">11</span>The team</div>
+    <h2 class="display h2">Clinical pharmacy <span class="it red">at the core.</span></h2>
+  </div>
+  <div class="team">
+    <div class="m"><div class="av">MA</div><div class="n">Mashael Jameel Alshamari</div><div class="r">Project Lead</div></div>
+    <div class="m"><div class="av">FA</div><div class="n">Farah Saud Alshammari</div><div class="r">Team Member</div></div>
+    <div class="m"><div class="av">GA</div><div class="n">Ghaida Kanaan Altamimi</div><div class="r">Team Member</div></div>
+    <div class="m"><div class="av">NA</div><div class="n">Noura Abdulrahman Albagawi</div><div class="r">Team Member</div></div>
+  </div>
+  <div class="sup">
+    <div class="m"><div class="av">AA</div><div class="n">Dr. Ali Alghubayshi</div><div class="r">Project Supervisor</div></div>
+    <div class="m"><div class="av">SA</div><div class="n">Dr. Suad Alshammari</div><div class="r">Co-Principal Investigator</div></div>
+    <div class="aff"><b>Academic home</b>Founded by clinical pharmacy students at the College of Pharmacy, University of Hail, under academic supervision. The team is committed to continuing SCDAid beyond graduation.</div>
+  </div>
+  <div class="close">
+    <div class="glow"></div>
+    <h2 class="q display">Every crisis deserves a <span class="it">considered decision.</span></h2>
+    <div class="ask">
+      <div class="label">What we are looking for</div>
+      <ul>
+        <li>A partner emergency department for a validation pilot</li>
+        <li>Clinical experts to review and stress-test the workflow</li>
+        <li>Support to fund ethics-approved clinical validation</li>
+      </ul>
+    </div>
+    <div class="qr">
+      <div class="label" style="margin-bottom:3mm">Try the prototype</div>
+      <div class="box"><img src="assets/qr.svg" alt="QR code to the SCDAid prototype"></div>
+      <div class="u">masheljmil123-svg.github.io/<br>SCDAid-Hackathon-Prototype</div>
+    </div>
+    <img class="logo" src="assets/logo-clean.png" alt="SCDAid">
+    <div class="disc">SCDAid is a research prototype. It is not clinically validated and is not approved for clinical use. All patient cases shown are fictional.</div>
+  </div>
+</section>
+
+
+<!-- Edition switch (deployment addition; hidden in print) -->
+<style>
+.ed-switch{position:fixed;right:14px;bottom:14px;z-index:9999;font:500 11px/1 "InterV","Inter",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:9px 13px;border-radius:999px;opacity:.72;transition:opacity .2s;background:#0e0609;color:#faf2f3;border:1px solid rgba(250,242,243,.25)}
+.ed-switch:hover,.ed-switch:focus-visible{opacity:1}
+@media print{.ed-switch{display:none}}
+</style>
+<a class="ed-switch" href="../dark/" aria-label="Switch to the dark edition">Dark edition &rarr;</a>
+</body>
+</html>
